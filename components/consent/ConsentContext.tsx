@@ -1,6 +1,6 @@
 'use client';
 
-import { adsterraBanner } from '@/lib/adsense';
+import { adsterraEnabled } from '@/lib/adsense';
 import React, {
   createContext,
   useCallback,
@@ -19,12 +19,13 @@ interface ConsentContextValue {
   allowBanners: boolean;
   accept: (allowBanners?: boolean) => void;
   decline: () => void;
+  adsOnly: () => void;
   /** Reopen the choice - e.g. a "Cookie preferences" link in the footer. */
   reset: () => void;
 }
 
 const BANNER_KEY = 'swiftconverterhub-adsterra';
-const STORAGE_KEY = adsterraBanner
+const STORAGE_KEY = adsterraEnabled
   ? 'swiftconverterhub-analytics-with-adsterra'
   : 'swiftconverterhub-consent';
 
@@ -105,12 +106,13 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
     () => false,
   );
   const accept = useCallback((banners = false) => writeConsent('accepted', banners), []);
+  const adsOnly = useCallback(() => writeConsent('declined', true), []);
   const decline = useCallback(() => writeConsent('declined'), []);
   const reset = useCallback(() => writeConsent(null), []);
 
   return (
     <ConsentContext.Provider
-      value={{ consent, isLoaded, allowBanners, accept, decline, reset }}
+      value={{ consent, isLoaded, allowBanners, accept, decline, adsOnly, reset }}
     >
       {children}
     </ConsentContext.Provider>

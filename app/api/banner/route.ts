@@ -1,7 +1,9 @@
-import { adsterraBanner } from '@/lib/adsense';
+import { placements, type Placement } from '@/lib/adsense';
 
 export function GET(request: Request) {
-  if (!adsterraBanner || request.headers.get('sec-fetch-dest') !== 'iframe' ||
+  const slot = new URL(request.url).searchParams.get('slot') ?? 'bottom';
+  const unit = Object.hasOwn(placements, slot) ? placements[slot as Placement] : null;
+  if (!unit || request.headers.get('sec-fetch-dest') !== 'iframe' ||
       request.headers.get('sec-fetch-site') !== 'same-origin') {
     return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
   }
@@ -18,7 +20,19 @@ export function GET(request: Request) {
       iframe, img { display: block; border: 0; }
     </style>
   </head>
-  <body>${adsterraBanner}</body>
+  <body>
+    ${unit.html}
+    <script>
+      // An empty HTTP 200 from the provider leaves only the setup scripts.
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const creative = Array.from(document.querySelectorAll('iframe, img, video, canvas'))
+            .some(element => element.offsetWidth >= 100 && element.offsetHeight >= 40);
+          if (!creative) parent.postMessage('swift-banner-empty', '*');
+        }, 8000);
+      });
+    </script>
+  </body>
 </html>`;
 
   return new Response(html, {

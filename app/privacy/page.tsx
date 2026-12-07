@@ -1,4 +1,4 @@
-import { adsterraBanner, ADSENSE } from '@/lib/adsense';
+import { adsterraEnabled, ADSENSE } from '@/lib/adsense';
 import { Metadata } from 'next';
 import { LegalLayout } from '@/components/site/LegalLayout';
 import { Shield, Eye, BarChart2, Globe, Mail, CheckCircle } from 'lucide-react';
@@ -94,7 +94,7 @@ const SECTIONS = [
       'bg-amber-100 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400',
     content: (
       <>
-        {adsterraBanner && (
+        {adsterraEnabled && (
           <p>
             If you opt in, Adsterra and its advertising partners may receive your
             IP address and browser information and use cookies to deliver and

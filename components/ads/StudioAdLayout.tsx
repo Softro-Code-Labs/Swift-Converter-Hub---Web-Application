@@ -3,7 +3,8 @@
 import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { useConsent } from '@/components/consent/ConsentContext';
-import { adsterraBanner, ADSENSE } from '@/lib/adsense';
+import AdsterraAd from './AdsterraAd';
+import { placements, ADSENSE } from '@/lib/adsense';
 import { isAdEligiblePath } from '@/lib/adEligibility';
 import { studioForPath, toolForPath } from '@/config/tools';
 import { RelatedTools, StudioToolRail } from '@/components/shell/StudioNav';
@@ -49,21 +50,11 @@ export default function StudioAdLayout({
   const eligible = isAdEligiblePath(pathname);
   const showAds = ADSENSE.ADS_ENABLED && eligible;
   const { allowBanners, consent } = useConsent();
-  const banner = eligible && adsterraBanner && allowBanners && consent === 'accepted' && (
-    <aside aria-label="Advertisement" className="mx-auto my-8 hidden w-[300px] min-[352px]:block">
-      <p className="mb-1 text-center text-xs text-slate-500">Advertisement</p>
-      <iframe
-        key={pathname}
-        title="Adsterra advertisement"
-        width="300"
-        height="250"
-        loading="lazy"
-        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-        referrerPolicy="origin"
-        src="/api/banner"
-      />
-    </aside>
+  const showBanners = eligible && allowBanners && consent !== null;
+  const banner = showBanners && (
+    <AdsterraAd slot="bottom" path={pathname} className="my-8" />
   );
+  const sidebars = showBanners && (placements.left || placements.right);
 
   // Remember tools for "Recently used" in search.
   useEffect(() => {
@@ -103,11 +94,18 @@ export default function StudioAdLayout({
       {studio && <StudioToolRail studio={studio} current={tool} />}
 
       {!showAds ? (
-        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-          {workspace}
-          {studio && <RelatedTools studio={studio} current={tool} />}
-          {banner}
-        </main>
+        <div className="mx-auto max-w-[1560px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+          {showBanners && <AdsterraAd slot="top" path={pathname} className="mb-6" />}
+          <div className={sidebars ? 'flex items-start justify-center gap-6' : undefined}>
+            {showBanners && <AdsterraAd slot="left" path={pathname} />}
+            <main className="mx-auto w-full min-w-0 max-w-6xl">
+              {workspace}
+              {banner}
+              {studio && <RelatedTools studio={studio} current={tool} />}
+            </main>
+            {showBanners && <AdsterraAd slot="right" path={pathname} />}
+          </div>
+        </div>
       ) : (
         <div className="mx-auto max-w-[1640px] px-4 py-6 sm:px-6 lg:px-8">
           {/* Below 1024px: one standard banner above the tool. */}

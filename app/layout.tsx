@@ -4,7 +4,7 @@ import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import { Providers } from './providers';
-import { ADSENSE, adsterraBanner } from '@/lib/adsense';
+import { ADSENSE, adsterraEnabled } from '@/lib/adsense';
 import { ANALYTICS } from '@/lib/analytics';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -135,7 +135,7 @@ export default function RootLayout({
               // If consent is already saved in localStorage, default to that to prevent state jumps
               var savedConsent = null;
               try {
-                savedConsent = window.localStorage.getItem('${adsterraBanner ? 'swiftconverterhub-analytics-with-adsterra' : 'swiftconverterhub-consent'}');
+                savedConsent = window.localStorage.getItem('${adsterraEnabled ? 'swiftconverterhub-analytics-with-adsterra' : 'swiftconverterhub-consent'}');
               } catch (e) {}
 
               var defaultState = (savedConsent === 'accepted') ? 'granted' : 'denied';
