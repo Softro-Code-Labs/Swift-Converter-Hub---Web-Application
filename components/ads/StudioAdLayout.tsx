@@ -22,7 +22,7 @@ import {
    - Studio hub (/image, /audio, ...): rendered full-width; the hub page owns
      its layout.
    - Tool pages: sticky tool rail -> tool workspace card -> related tools.
-     Adsterra uses one direct banner per page. AdSense uses fixed-size sidebar ads either side of the tool
+     Adsterra loads distinct banners directly. AdSense uses fixed-size sidebar ads either side of the tool
      from 1024px, a standard banner above it and a responsive unit below it
      on smaller screens. See components/ads/AdUnit.tsx for how units load.
 --------------------------------------------------------------------------- */
@@ -86,11 +86,18 @@ export default function StudioAdLayout({
       {studio && <StudioToolRail studio={studio} current={tool} />}
 
       {!showAds ? (
-        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <div className="mx-auto max-w-[1584px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           {eligible && <AdsterraAd slot="top" path={pathname} className="mb-6" />}
-          {workspace}
-          {studio && <RelatedTools studio={studio} current={tool} />}
-        </main>
+          <div className="flex items-start justify-center gap-6">
+            {eligible && <AdsterraAd slot="left" path={pathname} />}
+            <main className="w-full min-w-0 max-w-6xl">
+              {workspace}
+              {eligible && <AdsterraAd slot="bottom" path={pathname} className="my-8" />}
+              {studio && <RelatedTools studio={studio} current={tool} />}
+            </main>
+            {eligible && <AdsterraAd slot="right" path={pathname} />}
+          </div>
+        </div>
       ) : (
         <div className="mx-auto max-w-[1640px] px-4 py-6 sm:px-6 lg:px-8">
           {/* Below 1024px: one standard banner above the tool. */}

@@ -68,7 +68,8 @@ export const ADSENSE = {
 } as const;
 
 export function fittingSlot(slot: Placement, available: number) {
-  const choices: Placement[] = slot === 'top' ? ['desktop', 'tablet', 'top', 'bottom'] : [slot];
+  const horizontal = slot === 'top' || (slot === 'article' && !placements.article);
+  const choices: Placement[] = horizontal ? ['desktop', 'tablet', 'top'] : [slot];
   return choices.find((name) => {
     const unit = placements[name];
     return unit && unit.width <= available;
