@@ -10,7 +10,7 @@ const CSP_DIRECTIVES = [
   `font-src 'self' https://fonts.gstatic.com data:`,
   `img-src 'self' data: blob: https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://www.clarity.ms`,
   `connect-src 'self' https://www.clarity.ms https://*.googlesyndication.com https://*.google.com blob:`,
-  `frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com`,
+  `frame-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com`,
   `worker-src 'self' blob:`,
   `object-src 'none'`,
   `base-uri 'self'`,

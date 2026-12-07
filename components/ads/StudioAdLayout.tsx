@@ -60,7 +60,7 @@ export default function StudioAdLayout({
         loading="lazy"
         sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
         referrerPolicy="origin"
-        srcDoc={`<!doctype html><body style="margin:0">${adsterraBanner}</body>`}
+        src="/api/banner"
       />
     </aside>
   );
