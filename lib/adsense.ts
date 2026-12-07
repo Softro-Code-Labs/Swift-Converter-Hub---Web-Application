@@ -14,9 +14,15 @@ const defaultBanner = `<script>
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/${bannerKey}"></script>`;
 
+// The dashboard ID identifies this placement, but is not executable ad HTML.
+const override = process.env.NEXT_PUBLIC_ADSTERRA_300X250?.trim();
+const bannerHtml = !override || override === '32712586'
+  ? defaultBanner
+  : /<script\b/i.test(override) ? override : undefined;
+
 export const adsterraBanner =
   enabled && provider === 'adsterra'
-    ? (process.env.NEXT_PUBLIC_ADSTERRA_300X250?.trim() ?? defaultBanner)
+    ? bannerHtml
     : undefined;
 
 export const ADSENSE = {
