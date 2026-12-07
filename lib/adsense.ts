@@ -1,3 +1,24 @@
+const provider = process.env.NEXT_PUBLIC_AD_PROVIDER ?? 'adsterra';
+const enabled = process.env.NEXT_PUBLIC_ADS_ENABLED !== 'false';
+
+// Public Adsterra placement 32712586. Only render inside the sandboxed frame.
+const bannerKey = 'f921298f1b34a0e3efad943f2d362e1a';
+const defaultBanner = `<script>
+  atOptions = {
+    'key': '${bannerKey}',
+    'format': 'iframe',
+    'height': 250,
+    'width': 300,
+    'params': {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/${bannerKey}"></script>`;
+
+export const adsterraBanner =
+  enabled && provider === 'adsterra'
+    ? (process.env.NEXT_PUBLIC_ADSTERRA_300X250?.trim() ?? defaultBanner)
+    : undefined;
+
 export const ADSENSE = {
   PUBLISHER_ID: 'ca-pub-5253953210780850',
   SLOTS: {
@@ -10,5 +31,5 @@ export const ADSENSE = {
     /** Blog posts: responsive display unit, end of article. AdSense: Swift_Blog_End. */
     BLOG_END: '1134574458',
   },
-  ADS_ENABLED: process.env.NEXT_PUBLIC_ADS_ENABLED !== 'false',
+  ADS_ENABLED: enabled && provider === 'adsense',
 } as const;
