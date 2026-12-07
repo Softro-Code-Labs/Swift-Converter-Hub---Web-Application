@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  ArrowUpRight,
   MonitorSmartphone,
   WifiOff,
   Download,
@@ -16,7 +17,7 @@ import {
 import { STUDIO_ACCENT } from '@/config/studio-theme';
 import { cn } from '@/lib/utils';
 import type { Metadata } from 'next';
-import { SITE_URL } from '@/config/site';
+import { SITE_OPERATOR, SITE_URL } from '@/config/site';
 import HeroDropZone from '@/components/home/HeroDropZone';
 import HomeTour from '@/components/onboarding/HomeTour';
 import {
@@ -320,6 +321,27 @@ export default function HomePage() {
             Suggest a tool
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
+        </div>
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 px-2 sm:px-8 lg:flex-row lg:items-center">
+          <div className="max-w-2xl">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              Need a custom tool for your team?
+            </h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
+              {SITE_OPERATOR.name}, the team behind Swift Converter Hub, builds
+              websites and web apps for businesses. We can help you automate
+              tasks like preparing product images or converting reports.
+            </p>
+          </div>
+          <a
+            href={`${SITE_OPERATOR.url}/services`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-blue-700 underline-offset-4 hover:underline dark:text-blue-300"
+          >
+            Explore our services
+            <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </a>
         </div>
       </section>
     </main>
