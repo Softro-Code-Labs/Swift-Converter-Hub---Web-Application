@@ -1,27 +1,26 @@
 const provider = process.env.NEXT_PUBLIC_AD_PROVIDER ?? 'adsterra';
 const enabled = process.env.NEXT_PUBLIC_ADS_ENABLED !== 'false';
 
-function banner(key: string, width: number, height: number) {
-  return `<script>
-  atOptions = { key: '${key}', format: 'iframe', height: ${height}, width: ${width}, params: {} };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/${key}"></script>`;
-}
-
-// Allow the publisher to pause Adsterra while reviewing placement settings.
 export const adsterraEnabled =
   enabled && provider === 'adsterra' &&
   process.env.NEXT_PUBLIC_ADSTERRA_MAINSTREAM_CONFIRMED !== 'false';
 
-function placement(html: string | undefined, width: number, height: number) {
-  if (!adsterraEnabled || !html) return null;
+function banner(key: string, width: number, height: number) {
+  return { key, width, height, src: `https://bauval.org/22/${key}` };
+}
+
+// Only user-supplied Get Code overrides need HTML parsing.
+function placement(value: string | undefined, fallback: ReturnType<typeof banner>, legacyHeight?: number) {
+  if (!adsterraEnabled) return null;
+  const html = value?.trim();
+  if (!html || /^\d+$/.test(html)) return fallback;
+
   const key = html.match(/['"]?key['"]?\s*:\s*['"]([a-z0-9]+)['"]/i)?.[1];
-  const dimension = (name: string) =>
-    Number(html.match(new RegExp(`['"]?${name}['"]?\\s*:\\s*(\\d+)`, 'i'))?.[1]);
-  if (!key || !/<script\b/i.test(html) || dimension('width') !== width ||
-      dimension('height') !== height) return null;
   const src = html.match(/<script\b[^>]*\bsrc=["'](https:\/\/[^"']+)["']/i)?.[1];
-  if (!src) return null;
+  const width = Number(html.match(/['"]?width['"]?\s*:\s*(\d+)/i)?.[1]);
+  const height = Number(html.match(/['"]?height['"]?\s*:\s*(\d+)/i)?.[1]);
+  if (!key || !src || width !== fallback.width) return null;
+  if (height !== fallback.height && height !== legacyHeight) return null;
   return { key, src, width, height };
 }
 
@@ -31,23 +30,17 @@ const tablet = banner('d4dc64400dc39ffe236e95b8e169e03c', 468, 60);
 const desktop = banner('d16da434e2ce2ef0e10568a11b62d7d3', 728, 90);
 const left = banner('bc387175e9eadea3a03a30af523d7693', 160, 600);
 const right = banner('b44e09b353a6cffe0e5987d37f3e7408', 160, 600);
-// Legacy dashboard IDs cannot be rendered as HTML. Use the bundled code.
-function override(value: string | undefined) {
-  const html = value?.trim();
-  return html && !/^\d+$/.test(html) ? html : undefined;
-}
-
-const rightOverride = override(process.env.NEXT_PUBLIC_ADSTERRA_RIGHT);
+const article = process.env.NEXT_PUBLIC_ADSTERRA_ARTICLE?.trim();
 
 export const placements = {
-  top: placement(override(process.env.NEXT_PUBLIC_ADSTERRA_TOP) || mobile, 320, 50),
-  tablet: placement(override(process.env.NEXT_PUBLIC_ADSTERRA_TABLET) || tablet, 468, 60),
-  desktop: placement(override(process.env.NEXT_PUBLIC_ADSTERRA_DESKTOP) || desktop, 728, 90),
-  left: placement(override(process.env.NEXT_PUBLIC_ADSTERRA_LEFT) || left, 160, 600),
-  right: placement(rightOverride || right, 160, 600) ?? placement(rightOverride, 160, 300),
-  bottom: placement(bottom, 300, 250),
-  article: placement(override(process.env.NEXT_PUBLIC_ADSTERRA_ARTICLE), 300, 250),
-  end: placement(override(process.env.NEXT_PUBLIC_ADSTERRA_END) || bottom, 300, 250),
+  top: placement(process.env.NEXT_PUBLIC_ADSTERRA_TOP, mobile),
+  tablet: placement(process.env.NEXT_PUBLIC_ADSTERRA_TABLET, tablet),
+  desktop: placement(process.env.NEXT_PUBLIC_ADSTERRA_DESKTOP, desktop),
+  left: placement(process.env.NEXT_PUBLIC_ADSTERRA_LEFT, left),
+  right: placement(process.env.NEXT_PUBLIC_ADSTERRA_RIGHT, right, 300),
+  bottom: adsterraEnabled ? bottom : null,
+  article: article && !/^\d+$/.test(article) ? placement(article, bottom) : null,
+  end: placement(process.env.NEXT_PUBLIC_ADSTERRA_END, bottom),
 };
 
 export type Placement = keyof typeof placements;

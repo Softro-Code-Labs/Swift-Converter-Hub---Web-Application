@@ -57,10 +57,11 @@ Set these in `.env.local` locally and in your hosting dashboard for the live sit
 |---|---|---|
 | `RESEND_API_KEY` | yes | Sends contact form emails. **Server only, never share it.** The build stops without it. |
 | `NEXT_PUBLIC_SITE_URL` | optional | The site's https address. Defaults to `https://www.swiftconverterhub.com`. Set it for preview or staging sites. |
+| `NEXT_PUBLIC_AD_PROVIDER` | optional | `adsterra` (default) or `adsense`. Rebuild and redeploy after switching. |
 | `NEXT_PUBLIC_ADS_ENABLED` | optional | `false` turns all ads off |
 | `NEXT_PUBLIC_ANALYTICS_ENABLED` | optional | `false` turns Google Analytics and Clarity off |
 
-AdSense and analytics IDs live in `lib/adsense.ts` and `lib/analytics.ts`.
+Ad provider and analytics IDs live in `lib/adsense.ts` and `lib/analytics.ts`.
 
 ## Checks before merging
 

@@ -40,7 +40,7 @@ function install(node: HTMLDivElement, selected: Placement) {
 export default function AdsterraAd({ slot, path, className }: Props) {
   const { allowBanners, consent } = useConsent();
   const host = useRef<HTMLDivElement>(null);
-  const enabled = adsterraEnabled && allowBanners && consent !== null;
+  const enabled = adsterraEnabled && Boolean(path) && allowBanners && consent !== null;
 
   useEffect(() => {
     const node = host.current;

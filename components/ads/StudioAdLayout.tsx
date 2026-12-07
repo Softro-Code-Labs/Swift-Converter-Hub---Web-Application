@@ -4,7 +4,6 @@ import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import AdsterraAd from './AdsterraAd';
 import { ADSENSE } from '@/lib/adsense';
-import { isAdEligiblePath } from '@/lib/adEligibility';
 import { studioForPath, toolForPath } from '@/config/tools';
 import { RelatedTools, StudioToolRail } from '@/components/shell/StudioNav';
 import { rememberTool } from '@/components/shell/CommandMenu';
@@ -45,9 +44,8 @@ export default function StudioAdLayout({
   const studio = studioForPath(pathname);
   const tool = toolForPath(pathname);
   const isHub = !!studio && pathname === studio.href;
-  // No ads on templated format-pair pages (AdSense policy) - see lib/adEligibility.ts.
-  const eligible = isAdEligiblePath(pathname);
-  const showAds = ADSENSE.ADS_ENABLED && eligible;
+  const showAdSense = ADSENSE.ADS_ENABLED && Boolean(pathname);
+
   // Remember tools for "Recently used" in search.
   useEffect(() => {
     if (tool) rememberTool(tool.id);
@@ -58,8 +56,8 @@ export default function StudioAdLayout({
     return (
       <main className="flex-1">
         {children}
-        {eligible && <AdsterraAd slot="bottom" path={pathname} className="my-8" />}
-        {showAds && (
+        <AdsterraAd slot="bottom" path={pathname} className="my-8" />
+        {showAdSense && (
           <div className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
             <ResponsiveAd
               slot={resolvedSlots.BOTTOM}
@@ -85,17 +83,17 @@ export default function StudioAdLayout({
     <div className="flex-1">
       {studio && <StudioToolRail studio={studio} current={tool} />}
 
-      {!showAds ? (
+      {!showAdSense ? (
         <div className="mx-auto max-w-[1584px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-          {eligible && <AdsterraAd slot="top" path={pathname} className="mb-6" />}
+          <AdsterraAd slot="top" path={pathname} className="mb-6" />
           <div className="flex items-start justify-center gap-6">
-            {eligible && <AdsterraAd slot="left" path={pathname} />}
+            <AdsterraAd slot="left" path={pathname} />
             <main className="w-full min-w-0 max-w-6xl">
               {workspace}
-              {eligible && <AdsterraAd slot="bottom" path={pathname} className="my-8" />}
+              <AdsterraAd slot="bottom" path={pathname} className="my-8" />
               {studio && <RelatedTools studio={studio} current={tool} />}
             </main>
-            {eligible && <AdsterraAd slot="right" path={pathname} />}
+            <AdsterraAd slot="right" path={pathname} />
           </div>
         </div>
       ) : (

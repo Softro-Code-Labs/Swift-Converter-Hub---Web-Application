@@ -30,7 +30,6 @@ export interface SizeRule {
 }
 
 function useMatchingRule(rules: SizeRule[]): SizeRule | null {
-  const key = rules.map((r) => r.media).join('|');
   const index = useSyncExternalStore(
     (onChange) => {
       const lists = rules.map((r) => window.matchMedia(r.media));
@@ -41,8 +40,6 @@ function useMatchingRule(rules: SizeRule[]): SizeRule | null {
     () => rules.findIndex((r) => window.matchMedia(r.media).matches),
     () => -1, // server render: no ad until the client knows the viewport
   );
-  // `key` keeps the subscription stable while rules are equal by value.
-  void key;
   return index >= 0 ? rules[index] : null;
 }
 
