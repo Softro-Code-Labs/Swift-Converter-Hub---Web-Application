@@ -2,9 +2,8 @@
 
 import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { useConsent } from '@/components/consent/ConsentContext';
 import AdsterraAd from './AdsterraAd';
-import { placements, ADSENSE } from '@/lib/adsense';
+import { ADSENSE } from '@/lib/adsense';
 import { isAdEligiblePath } from '@/lib/adEligibility';
 import { studioForPath, toolForPath } from '@/config/tools';
 import { RelatedTools, StudioToolRail } from '@/components/shell/StudioNav';
@@ -23,7 +22,7 @@ import {
    - Studio hub (/image, /audio, ...): rendered full-width; the hub page owns
      its layout.
    - Tool pages: sticky tool rail -> tool workspace card -> related tools.
-     When ads are enabled: fixed-size sidebar ads either side of the tool
+     Adsterra uses one direct banner per page. AdSense uses fixed-size sidebar ads either side of the tool
      from 1024px, a standard banner above it and a responsive unit below it
      on smaller screens. See components/ads/AdUnit.tsx for how units load.
 --------------------------------------------------------------------------- */
@@ -49,13 +48,6 @@ export default function StudioAdLayout({
   // No ads on templated format-pair pages (AdSense policy) - see lib/adEligibility.ts.
   const eligible = isAdEligiblePath(pathname);
   const showAds = ADSENSE.ADS_ENABLED && eligible;
-  const { allowBanners, consent } = useConsent();
-  const showBanners = eligible && allowBanners && consent !== null;
-  const banner = showBanners && (
-    <AdsterraAd slot="bottom" path={pathname} className="my-8" />
-  );
-  const sidebars = showBanners && (placements.left || placements.right);
-
   // Remember tools for "Recently used" in search.
   useEffect(() => {
     if (tool) rememberTool(tool.id);
@@ -66,7 +58,7 @@ export default function StudioAdLayout({
     return (
       <main className="flex-1">
         {children}
-        {banner}
+        {eligible && <AdsterraAd slot="bottom" path={pathname} className="my-8" />}
         {showAds && (
           <div className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
             <ResponsiveAd
@@ -94,18 +86,11 @@ export default function StudioAdLayout({
       {studio && <StudioToolRail studio={studio} current={tool} />}
 
       {!showAds ? (
-        <div className="mx-auto max-w-[1560px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-          {showBanners && <AdsterraAd slot="top" path={pathname} className="mb-6" />}
-          <div className={sidebars ? 'flex items-start justify-center gap-6' : undefined}>
-            {showBanners && <AdsterraAd slot="left" path={pathname} />}
-            <main className="mx-auto w-full min-w-0 max-w-6xl">
-              {workspace}
-              {banner}
-              {studio && <RelatedTools studio={studio} current={tool} />}
-            </main>
-            {showBanners && <AdsterraAd slot="right" path={pathname} />}
-          </div>
-        </div>
+        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+          {eligible && <AdsterraAd slot="top" path={pathname} className="mb-6" />}
+          {workspace}
+          {studio && <RelatedTools studio={studio} current={tool} />}
+        </main>
       ) : (
         <div className="mx-auto max-w-[1640px] px-4 py-6 sm:px-6 lg:px-8">
           {/* Below 1024px: one standard banner above the tool. */}

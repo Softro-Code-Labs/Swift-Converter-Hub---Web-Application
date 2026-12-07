@@ -14,9 +14,7 @@ import { InArticleAd, ResponsiveAd } from '@/components/ads/AdUnit';
 --------------------------------------------------------------------------- */
 
 export function MidArticleAd({ path }: { path: string }) {
-  if (!ADSENSE.ADS_ENABLED) {
-    return <AdsterraAd slot="article" path={path} className="my-10" />;
-  }
+  if (!ADSENSE.ADS_ENABLED) return null;
   return (
     <InArticleAd
       slot={ADSENSE.SLOTS.BLOG_IN_ARTICLE}

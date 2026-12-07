@@ -20,7 +20,9 @@ function placement(html: string | undefined, width: number, height: number) {
     Number(html.match(new RegExp(`['"]?${name}['"]?\\s*:\\s*(\\d+)`, 'i'))?.[1]);
   if (!key || !/<script\b/i.test(html) || dimension('width') !== width ||
       dimension('height') !== height) return null;
-  return { key, html, width, height };
+  const src = html.match(/<script\b[^>]*\bsrc=["'](https:\/\/[^"']+)["']/i)?.[1];
+  if (!src) return null;
+  return { key, src, width, height };
 }
 
 const bottom = banner('f921298f1b34a0e3efad943f2d362e1a', 300, 250);
@@ -50,17 +52,6 @@ export const placements = {
 
 export type Placement = keyof typeof placements;
 
-// A placement key may appear only once per page.
-for (const group of [['bottom', 'top', 'tablet', 'desktop', 'left', 'right'], ['end', 'article']] as const) {
-  const used = new Set<string>();
-  for (const slot of group) {
-    const unit = placements[slot];
-    if (!unit) continue;
-    if (used.has(unit.key)) placements[slot] = null;
-    used.add(unit.key);
-  }
-}
-
 export const ADSENSE = {
   PUBLISHER_ID: 'ca-pub-5253953210780850',
   SLOTS: {
@@ -77,14 +68,9 @@ export const ADSENSE = {
 } as const;
 
 export function fittingSlot(slot: Placement, available: number) {
-  const candidates: Placement[] = ['desktop', 'tablet', 'top'];
-  // Blog articles can use the horizontal units on pages without a studio header.
-  const choices = slot === 'top' || (slot === 'article' && !placements.article)
-    ? candidates
-    : [slot];
+  const choices: Placement[] = slot === 'top' ? ['desktop', 'tablet', 'top', 'bottom'] : [slot];
   return choices.find((name) => {
     const unit = placements[name];
-    return unit && unit.width <= available &&
-      (slot !== 'article' || unit.key !== placements.end?.key);
+    return unit && unit.width <= available;
   });
 }
