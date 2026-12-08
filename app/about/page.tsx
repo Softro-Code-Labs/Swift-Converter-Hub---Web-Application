@@ -1,3 +1,4 @@
+import SoftroBanner from '@/components/site/SoftroBanner';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHeader } from '@/components/site/PageHeader';
@@ -170,23 +171,8 @@ export default function AboutPage() {
           </a>
           .
         </p>
-        <div className="mt-6 max-w-3xl border-l-2 border-blue-500 pl-5">
-          <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
-            Work with {SITE_OPERATOR.name}
-          </h3>
-          <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-400">
-            We build websites, customer portals and internal tools. If your
-            team spends hours moving data between systems, tell us how you
-            work today and what you’d like to automate.
-          </p>
-          <a
-            href={`${SITE_OPERATOR.url}/contact`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-block font-semibold text-blue-700 underline-offset-4 hover:underline dark:text-blue-300"
-          >
-            Discuss a project with {SITE_OPERATOR.name} <span aria-hidden>↗</span>
-          </a>
+        <div className="mt-8">
+          <SoftroBanner />
         </div>
       </section>
 

@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  ArrowUpRight,
   MonitorSmartphone,
   WifiOff,
   Download,
@@ -17,7 +16,8 @@ import {
 import { STUDIO_ACCENT } from '@/config/studio-theme';
 import { cn } from '@/lib/utils';
 import type { Metadata } from 'next';
-import { SITE_OPERATOR, SITE_URL } from '@/config/site';
+import SoftroBanner from '@/components/site/SoftroBanner';
+import { SITE_URL } from '@/config/site';
 import HeroDropZone from '@/components/home/HeroDropZone';
 import HomeTour from '@/components/onboarding/HomeTour';
 import {
@@ -304,45 +304,25 @@ export default function HomePage() {
 
       {/* -- Closing ---------------------------------------------------------- */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-slate-900 p-8 sm:flex-row sm:items-center sm:p-10 dark:bg-slate-800/70">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-white">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
               Missing a tool you need?
             </h2>
-            <p className="mt-1.5 text-[15px] text-slate-300">
+            <p className="mt-1.5 text-[15px] text-slate-600 dark:text-slate-400">
               Tell us which file you’re stuck with. New tools are added
               regularly.
             </p>
           </div>
           <Link
             href="/contact"
-            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-white px-5 text-[15px] font-semibold text-slate-900 hover:bg-slate-100"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-300 px-5 text-[15px] font-semibold hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
           >
             Suggest a tool
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 px-2 sm:px-8 lg:flex-row lg:items-center">
-          <div className="max-w-2xl">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              Need a custom tool for your team?
-            </h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
-              {SITE_OPERATOR.name}, the team behind Swift Converter Hub, builds
-              websites and web apps for businesses. We can help you automate
-              tasks like preparing product images or converting reports.
-            </p>
-          </div>
-          <a
-            href={`${SITE_OPERATOR.url}/services`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-blue-700 underline-offset-4 hover:underline dark:text-blue-300"
-          >
-            Explore our services
-            <ArrowUpRight className="h-4 w-4" aria-hidden />
-          </a>
-        </div>
+        <SoftroBanner />
       </section>
     </main>
   );
