@@ -11,6 +11,7 @@ const COMPANY = [
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
+  { label: 'Advertise with us', href: '/advertise' },
   { label: 'Privacy policy', href: '/privacy' },
   { label: 'Terms of use', href: '/terms' },
 ];
@@ -85,7 +86,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-3 border-t border-slate-200 py-6 text-[13px] text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:text-slate-400">
           <p>
-            © {year} Swift Converter Hub · A free product by{' '}
+            © {year} Swift Converter Hub · Built by{' '}
             <a
               href={SITE_OPERATOR.url}
               target="_blank"

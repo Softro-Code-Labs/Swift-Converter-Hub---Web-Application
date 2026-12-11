@@ -1,3 +1,4 @@
+import SoftroBanner from '@/components/site/SoftroBanner';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHeader } from '@/components/site/PageHeader';
@@ -170,6 +171,9 @@ export default function AboutPage() {
           </a>
           .
         </p>
+        <div className="mt-8">
+          <SoftroBanner />
+        </div>
       </section>
 
       {/* -- How it works ---------------------------------------------------- */}

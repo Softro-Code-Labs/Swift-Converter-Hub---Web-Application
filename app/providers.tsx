@@ -1,5 +1,7 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
+import { SponsorFeedEnabled } from '@/components/sponsorship/useLiveCampaigns';
 import * as React from 'react';
 import { ThemeProvider as NextThemesProvider, useTheme } from 'next-themes';
 import { Toaster } from 'react-hot-toast';
@@ -7,7 +9,14 @@ import { ConsentProvider } from '@/components/consent/ConsentContext';
 import CookieConsentBanner from '@/components/consent/CookieConsentBanner';
 import TrackingScripts from '@/components/consent/TrackingScripts';
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({
+  children,
+  liveSponsors,
+}: {
+  children: React.ReactNode;
+  liveSponsors: boolean;
+}) {
+  const admin = usePathname()?.startsWith('/admin/');
   return (
     <NextThemesProvider
       attribute="class"
@@ -16,9 +25,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
       disableTransitionOnChange
     >
       <ConsentProvider>
-        {children}
-        <CookieConsentBanner />
-        <TrackingScripts />
+        <SponsorFeedEnabled.Provider value={liveSponsors}>
+          {children}
+        </SponsorFeedEnabled.Provider>
+        {!admin && <CookieConsentBanner />}
+        {!admin && <TrackingScripts />}
       </ConsentProvider>
       <ThemeToaster />
     </NextThemesProvider>

@@ -42,6 +42,7 @@ next-env.d.ts
 
 # local environment overrides
 .env.local
+ga4_service_account_key.json
 
 # Generated WASM binaries
 public/magick.wasm

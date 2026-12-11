@@ -10,23 +10,15 @@ export default function TrackingScripts() {
 
   return (
     <>
-      {/*
-        AdSense script tag - always rendered (regardless of consent) so
-        Google's site-review crawler can find it during account approval.
-        Ad consent itself (ad_storage / ad_user_data / ad_personalization)
-        is now handled entirely by Google's own on-page consent messages
-        (Privacy & messaging > European regulations / US state regulations),
-        which call gtag('consent','update', ...) automatically when a
-        visitor interacts with them. This file no longer sets those values
-        to avoid two sources fighting over the same Consent Mode signal.
-      */}
-      <Script
-        id="google-adsense"
-        async
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.PUBLISHER_ID}`}
-        crossOrigin="anonymous"
-        strategy="afterInteractive"
-      />
+      {ADSENSE.ADS_ENABLED && (
+        <Script
+          id="google-adsense"
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.PUBLISHER_ID}`}
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
+      )}
 
       {/*
         Google Analytics (gtag.js) - same "always load, let Consent Mode

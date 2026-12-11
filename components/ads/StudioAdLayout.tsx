@@ -2,8 +2,8 @@
 
 import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import SponsorSlot from '@/components/sponsorship/SponsorSlot';
 import { ADSENSE } from '@/lib/adsense';
-import { isAdEligiblePath } from '@/lib/adEligibility';
 import { studioForPath, toolForPath } from '@/config/tools';
 import { RelatedTools, StudioToolRail } from '@/components/shell/StudioNav';
 import { rememberTool } from '@/components/shell/CommandMenu';
@@ -21,7 +21,7 @@ import {
    - Studio hub (/image, /audio, ...): rendered full-width; the hub page owns
      its layout.
    - Tool pages: sticky tool rail -> tool workspace card -> related tools.
-     When ads are enabled: fixed-size sidebar ads either side of the tool
+     Adsterra loads distinct banners directly. AdSense uses fixed-size sidebar ads either side of the tool
      from 1024px, a standard banner above it and a responsive unit below it
      on smaller screens. See components/ads/AdUnit.tsx for how units load.
 --------------------------------------------------------------------------- */
@@ -44,8 +44,7 @@ export default function StudioAdLayout({
   const studio = studioForPath(pathname);
   const tool = toolForPath(pathname);
   const isHub = !!studio && pathname === studio.href;
-  // No ads on templated format-pair pages (AdSense policy) - see lib/adEligibility.ts.
-  const showAds = ADSENSE.ADS_ENABLED && isAdEligiblePath(pathname);
+  const showAdSense = ADSENSE.ADS_ENABLED && Boolean(pathname);
 
   // Remember tools for "Recently used" in search.
   useEffect(() => {
@@ -57,7 +56,8 @@ export default function StudioAdLayout({
     return (
       <main className="flex-1">
         {children}
-        {showAds && (
+        <SponsorSlot slot="bottom" path={pathname} className="my-8" />
+        {showAdSense && (
           <div className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
             <ResponsiveAd
               slot={resolvedSlots.BOTTOM}
@@ -83,11 +83,19 @@ export default function StudioAdLayout({
     <div className="flex-1">
       {studio && <StudioToolRail studio={studio} current={tool} />}
 
-      {!showAds ? (
-        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-          {workspace}
-          {studio && <RelatedTools studio={studio} current={tool} />}
-        </main>
+      {!showAdSense ? (
+        <div className="mx-auto max-w-[1584px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+          <SponsorSlot slot="top" path={pathname} className="mb-6" />
+          <div className="flex items-start justify-center gap-6">
+            <SponsorSlot slot="left" path={pathname} />
+            <main className="w-full min-w-0 max-w-6xl">
+              {workspace}
+              <SponsorSlot slot="bottom" path={pathname} className="my-8" />
+              {studio && <RelatedTools studio={studio} current={tool} />}
+            </main>
+            <SponsorSlot slot="right" path={pathname} />
+          </div>
+        </div>
       ) : (
         <div className="mx-auto max-w-[1640px] px-4 py-6 sm:px-6 lg:px-8">
           {/* Below 1024px: one standard banner above the tool. */}

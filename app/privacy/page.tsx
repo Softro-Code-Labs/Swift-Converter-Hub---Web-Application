@@ -1,3 +1,4 @@
+import { adsterraEnabled, ADSENSE } from '@/lib/adsense';
 import { Metadata } from 'next';
 import { LegalLayout } from '@/components/site/LegalLayout';
 import { Shield, Eye, BarChart2, Globe, Mail, CheckCircle } from 'lucide-react';
@@ -93,79 +94,90 @@ const SECTIONS = [
       'bg-amber-100 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400',
     content: (
       <>
-        <p>
-          To keep our tools free, we show ads through Google AdSense. These
-          cookies cannot access your files or conversion data in any way.
-        </p>
-        <ul className="mt-3 list-disc space-y-2 pl-5">
-          <li>
-            Third-party vendors, including Google, use cookies to serve ads
-            based on your prior visits to this website or other websites.
-          </li>
-          <li>
-            Google&apos;s use of advertising cookies enables it and its partners
-            to serve ads to you based on your visit to this site and/or other
-            sites on the Internet.
-          </li>
-          <li>
-            You may opt out of personalised advertising by visiting{' '}
-            <a
-              href="https://adssettings.google.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 dark:text-blue-400 hover:underline"
-            >
-              Google Ads Settings
-            </a>
-            . You can also opt out of some third-party vendors&apos; use of
-            cookies for personalised advertising at{' '}
-            <a
-              href="https://www.aboutads.info/choices/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 dark:text-blue-400 hover:underline"
-            >
-              aboutads.info
-            </a>{' '}
-            or, in Europe,{' '}
-            <a
-              href="https://www.youronlinechoices.eu/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 dark:text-blue-400 hover:underline"
-            >
-              youronlinechoices.eu
-            </a>
-            .
-          </li>
-        </ul>
-        <p className="mt-3">
-          Learn more about{' '}
-          <a
-            href="https://policies.google.com/technologies/partner-sites"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-600 dark:text-blue-400 hover:underline"
-          >
-            how Google uses information from sites that use its services
-          </a>
-          .
-        </p>
+        {adsterraEnabled && (
+          <p>
+            If you opt in, Adsterra and its advertising partners may receive your
+            IP address and browser information and use cookies to deliver and
+            measure banner ads. Change this choice in the footer at any time.
+          </p>
+        )}
+        {ADSENSE.ADS_ENABLED && (
+          <>
+            <p>
+              To keep our tools free, we show ads through Google AdSense. These
+              cookies cannot access your files or conversion data in any way.
+            </p>
+            <ul className="mt-3 list-disc space-y-2 pl-5">
+              <li>
+                Third-party vendors, including Google, use cookies to serve ads
+                based on your prior visits to this website or other websites.
+              </li>
+              <li>
+                Google&apos;s use of advertising cookies enables it and its partners
+                to serve ads to you based on your visit to this site and/or other
+                sites on the Internet.
+              </li>
+              <li>
+                You may opt out of personalised advertising by visiting{' '}
+                <a
+                  href="https://adssettings.google.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  Google Ads Settings
+                </a>
+                . You can also opt out of some third-party vendors&apos; use of
+                cookies for personalised advertising at{' '}
+                <a
+                  href="https://www.aboutads.info/choices/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  aboutads.info
+                </a>{' '}
+                or, in Europe,{' '}
+                <a
+                  href="https://www.youronlinechoices.eu/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  youronlinechoices.eu
+                </a>
+                .
+              </li>
+            </ul>
+            <p className="mt-3">
+              Learn more about{' '}
+              <a
+                href="https://policies.google.com/technologies/partner-sites"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                how Google uses information from sites that use its services
+              </a>
+              .
+            </p>
+          </>
+        )}
         <p className="mt-3">
           We also use Google Analytics to understand traffic and usage patterns
           across the site. It never sees the content of your files either - only
-          page views and general usage events.
+          page views and general usage events. When you allow both banners and
+          analytics, we use Google Analytics to count direct sponsor banner views
+          and link clicks by campaign and placement. We may share aggregate
+          performance reports with the sponsor.
         </p>
         <p className="mt-3">
           We use <strong>Google Consent Mode v2</strong> to respect your choice.
           Non-essential storage is set to &quot;denied&quot; by default until
-          consent is given. For visitors in the EEA, UK, Switzerland, and
-          applicable US states, consent for both advertising (Google AdSense)
-          and analytics (Google Analytics) storage is collected through
-          Google&apos;s own on-page consent prompt, which is shown automatically
-          where required and updates these settings on our behalf - one Google
-          tag reads this consent state for both products. Our own cookie banner
-          is separate and only controls Microsoft Clarity.
+          consent is given.{' '}
+          {ADSENSE.ADS_ENABLED && (
+            <>Google handles advertising consent through its own message where required.</>
+          )}
         </p>
         <p className="mt-3">
           We also use Microsoft Clarity (see &quot;What we collect&quot; above
@@ -226,7 +238,7 @@ export default function PrivacyPage() {
   return (
     <LegalLayout
       title="Privacy Policy"
-      meta="Version 1.1, last updated November 2026"
+      meta="Version 1.2, last updated December 2026"
       notice={
         <>
           <strong className="font-semibold">

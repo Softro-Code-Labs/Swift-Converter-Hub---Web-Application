@@ -41,8 +41,8 @@ export const SITE_CONTENT_UPDATED = '2026-11-12';
 /** Terms of use ("Version 1.1, effective November 2026"). Month precision. */
 export const LEGAL_UPDATED = '2026-11';
 
-/** Privacy policy ("Version 1.1, last updated November 2026"). Month precision. */
-export const PRIVACY_UPDATED = '2026-11';
+/** Privacy policy update, month precision. */
+export const PRIVACY_UPDATED = '2026-12';
 
 export const SITE_EMAILS = {
   support: 'support@swiftconverterhub.com',

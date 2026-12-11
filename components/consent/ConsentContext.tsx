@@ -1,5 +1,6 @@
 'use client';
 
+import { adsterraEnabled } from '@/lib/adsense';
 import React, {
   createContext,
   useCallback,
@@ -15,13 +16,18 @@ interface ConsentContextValue {
   /** true once we've checked localStorage - avoids flashing the banner
    * before we know whether a choice was already made. */
   isLoaded: boolean;
-  accept: () => void;
+  allowBanners: boolean;
+  accept: (allowBanners?: boolean) => void;
   decline: () => void;
+  adsOnly: () => void;
   /** Reopen the choice - e.g. a "Cookie preferences" link in the footer. */
   reset: () => void;
 }
 
-const STORAGE_KEY = 'swiftconverterhub-consent';
+const BANNER_KEY = 'swiftconverterhub-adsterra';
+const STORAGE_KEY = adsterraEnabled
+  ? 'swiftconverterhub-analytics-with-adsterra'
+  : 'swiftconverterhub-consent';
 
 const ConsentContext = createContext<ConsentContextValue | null>(null);
 
@@ -45,9 +51,9 @@ function subscribe(listener: () => void) {
   };
 }
 
-function readConsent(): ConsentChoice | null {
+function readConsent(key: string = STORAGE_KEY): ConsentChoice | null {
   try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
+    const stored = window.localStorage.getItem(key);
     return stored === 'accepted' || stored === 'declined' ? stored : null;
   } catch {
     // localStorage unavailable (private browsing, disabled, etc). Treat
@@ -56,8 +62,13 @@ function readConsent(): ConsentChoice | null {
   }
 }
 
-function writeConsent(value: ConsentChoice | null) {
+function writeConsent(value: ConsentChoice | null, banners = false) {
   try {
+    if (banners) {
+      window.localStorage.setItem(BANNER_KEY, 'accepted');
+    } else {
+      window.localStorage.removeItem(BANNER_KEY);
+    }
     if (value === null) {
       window.localStorage.removeItem(STORAGE_KEY);
     } else {
@@ -89,13 +100,19 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
     () => false,
   );
 
-  const accept = useCallback(() => writeConsent('accepted'), []);
+  const allowBanners = useSyncExternalStore(
+    subscribe,
+    () => readConsent(BANNER_KEY) === 'accepted',
+    () => false,
+  );
+  const accept = useCallback((banners = false) => writeConsent('accepted', banners), []);
+  const adsOnly = useCallback(() => writeConsent('declined', true), []);
   const decline = useCallback(() => writeConsent('declined'), []);
   const reset = useCallback(() => writeConsent(null), []);
 
   return (
     <ConsentContext.Provider
-      value={{ consent, isLoaded, accept, decline, reset }}
+      value={{ consent, isLoaded, allowBanners, accept, decline, adsOnly, reset }}
     >
       {children}
     </ConsentContext.Provider>

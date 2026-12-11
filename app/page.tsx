@@ -16,6 +16,8 @@ import {
 import { STUDIO_ACCENT } from '@/config/studio-theme';
 import { cn } from '@/lib/utils';
 import type { Metadata } from 'next';
+import SoftroBanner from '@/components/site/SoftroBanner';
+import SponsorSlot from '@/components/sponsorship/SponsorSlot';
 import { SITE_URL } from '@/config/site';
 import HeroDropZone from '@/components/home/HeroDropZone';
 import HomeTour from '@/components/onboarding/HomeTour';
@@ -178,6 +180,7 @@ export default function HomePage() {
         </ul>
       </section>
 
+      <SponsorSlot slot="home" path="/" className="mt-10 px-4" />
       {/* -- Full directory --------------------------------------------------- */}
       <section
         id="studios"
@@ -303,24 +306,25 @@ export default function HomePage() {
 
       {/* -- Closing ---------------------------------------------------------- */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-slate-900 p-8 sm:flex-row sm:items-center sm:p-10 dark:bg-slate-800/70">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-white">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
               Missing a tool you need?
             </h2>
-            <p className="mt-1.5 text-[15px] text-slate-300">
+            <p className="mt-1.5 text-[15px] text-slate-600 dark:text-slate-400">
               Tell us which file you’re stuck with. New tools are added
               regularly.
             </p>
           </div>
           <Link
             href="/contact"
-            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-white px-5 text-[15px] font-semibold text-slate-900 hover:bg-slate-100"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-300 px-5 text-[15px] font-semibold hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
           >
             Suggest a tool
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
+        <SoftroBanner />
       </section>
     </main>
   );
