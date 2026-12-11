@@ -18,6 +18,9 @@ const CSP_DIRECTIVES = [
 ].join('; ');
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    '/og': ['./node_modules/geist/dist/fonts/geist-sans/Geist-{Black,Bold,SemiBold,Medium}.ttf'],
+  },
   outputFileTracingExcludes: { '/*': ['./ga4_service_account_key.json'] },
   turbopack: {},
 
