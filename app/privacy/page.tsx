@@ -166,7 +166,10 @@ const SECTIONS = [
         <p className="mt-3">
           We also use Google Analytics to understand traffic and usage patterns
           across the site. It never sees the content of your files either - only
-          page views and general usage events.
+          page views and general usage events. When you allow both banners and
+          analytics, we use Google Analytics to count direct sponsor banner views
+          and link clicks by campaign and placement. We may share aggregate
+          performance reports with the sponsor.
         </p>
         <p className="mt-3">
           We use <strong>Google Consent Mode v2</strong> to respect your choice.
@@ -235,7 +238,7 @@ export default function PrivacyPage() {
   return (
     <LegalLayout
       title="Privacy Policy"
-      meta="Version 1.1, last updated November 2026"
+      meta="Version 1.2, last updated December 2026"
       notice={
         <>
           <strong className="font-semibold">

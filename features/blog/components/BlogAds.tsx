@@ -1,4 +1,4 @@
-import AdsterraAd from '@/components/ads/AdsterraAd';
+import SponsorSlot from '@/components/sponsorship/SponsorSlot';
 import { ADSENSE } from '@/lib/adsense';
 import { InArticleAd, ResponsiveAd } from '@/components/ads/AdUnit';
 
@@ -15,7 +15,7 @@ import { InArticleAd, ResponsiveAd } from '@/components/ads/AdUnit';
 
 export function MidArticleAd({ path }: { path: string }) {
   if (!ADSENSE.ADS_ENABLED) {
-    return <AdsterraAd slot="article" path={path} className="my-10" />;
+    return <SponsorSlot slot="article" path={path} className="my-10" />;
   }
   return (
     <InArticleAd
@@ -28,7 +28,7 @@ export function MidArticleAd({ path }: { path: string }) {
 
 export function EndOfArticleAd({ path }: { path: string }) {
   if (!ADSENSE.ADS_ENABLED) {
-    return <AdsterraAd slot="end" path={path} className="mt-14" />;
+    return <SponsorSlot slot="end" path={path} className="mt-14" />;
   }
   return (
     <ResponsiveAd

@@ -17,6 +17,7 @@ import { STUDIO_ACCENT } from '@/config/studio-theme';
 import { cn } from '@/lib/utils';
 import type { Metadata } from 'next';
 import SoftroBanner from '@/components/site/SoftroBanner';
+import SponsorSlot from '@/components/sponsorship/SponsorSlot';
 import { SITE_URL } from '@/config/site';
 import HeroDropZone from '@/components/home/HeroDropZone';
 import HomeTour from '@/components/onboarding/HomeTour';
@@ -179,6 +180,7 @@ export default function HomePage() {
         </ul>
       </section>
 
+      <SponsorSlot slot="home" path="/" className="mt-10 px-4" />
       {/* -- Full directory --------------------------------------------------- */}
       <section
         id="studios"

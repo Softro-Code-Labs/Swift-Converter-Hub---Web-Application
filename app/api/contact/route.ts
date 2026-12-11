@@ -139,6 +139,9 @@ export async function POST(req: Request) {
       html,
     });
 
+    if (data.error) {
+      return Response.json({ error: 'Failed to send email' }, { status: 502 });
+    }
     return Response.json({ success: true, data });
   } catch (error) {
     console.error(error);

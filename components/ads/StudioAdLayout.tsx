@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import AdsterraAd from './AdsterraAd';
+import SponsorSlot from '@/components/sponsorship/SponsorSlot';
 import { ADSENSE } from '@/lib/adsense';
 import { studioForPath, toolForPath } from '@/config/tools';
 import { RelatedTools, StudioToolRail } from '@/components/shell/StudioNav';
@@ -56,7 +56,7 @@ export default function StudioAdLayout({
     return (
       <main className="flex-1">
         {children}
-        <AdsterraAd slot="bottom" path={pathname} className="my-8" />
+        <SponsorSlot slot="bottom" path={pathname} className="my-8" />
         {showAdSense && (
           <div className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
             <ResponsiveAd
@@ -85,15 +85,15 @@ export default function StudioAdLayout({
 
       {!showAdSense ? (
         <div className="mx-auto max-w-[1584px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-          <AdsterraAd slot="top" path={pathname} className="mb-6" />
+          <SponsorSlot slot="top" path={pathname} className="mb-6" />
           <div className="flex items-start justify-center gap-6">
-            <AdsterraAd slot="left" path={pathname} />
+            <SponsorSlot slot="left" path={pathname} />
             <main className="w-full min-w-0 max-w-6xl">
               {workspace}
-              <AdsterraAd slot="bottom" path={pathname} className="my-8" />
+              <SponsorSlot slot="bottom" path={pathname} className="my-8" />
               {studio && <RelatedTools studio={studio} current={tool} />}
             </main>
-            <AdsterraAd slot="right" path={pathname} />
+            <SponsorSlot slot="right" path={pathname} />
           </div>
         </div>
       ) : (

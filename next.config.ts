@@ -18,6 +18,7 @@ const CSP_DIRECTIVES = [
 ].join('; ');
 
 const nextConfig: NextConfig = {
+  outputFileTracingExcludes: { '/*': ['./ga4_service_account_key.json'] },
   turbopack: {},
 
   async headers() {

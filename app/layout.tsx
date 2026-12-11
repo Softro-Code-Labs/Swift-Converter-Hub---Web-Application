@@ -4,6 +4,7 @@ import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import { Providers } from './providers';
+import { configured as liveSponsors } from '@/lib/sponsorServer';
 import { ADSENSE, adsterraEnabled } from '@/lib/adsense';
 import { ANALYTICS } from '@/lib/analytics';
 import Navbar from '@/components/Navbar';
@@ -166,7 +167,7 @@ export default function RootLayout({
         />
 
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
-        <Providers>
+        <Providers liveSponsors={liveSponsors}>
           <div className="flex min-h-screen flex-col">
             <Navbar />
             <div id="main-content" className="flex flex-1 flex-col">

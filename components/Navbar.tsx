@@ -22,7 +22,8 @@ import { LogoMark } from '@/components/brand/LogoMark';
 const PAGES = [
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Advertise', mobileLabel: 'Advertise with us', href: '/advertise' },
+  { label: 'Contact', href: '/contact', mobileOnly: true },
 ];
 
 export function BrandMark({ size = 'md' }: { size?: 'sm' | 'md' }) {
@@ -133,7 +134,7 @@ export default function Navbar() {
                   aria-hidden
                 />
               </button>
-              {PAGES.slice(0, 2).map((p) => (
+              {PAGES.filter((p) => !p.mobileOnly).map((p) => (
                 <Link
                   key={p.href}
                   href={p.href}
@@ -371,7 +372,7 @@ export default function Navbar() {
                     href={p.href}
                     className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/60"
                   >
-                    {p.label}
+                    {p.mobileLabel ?? p.label}
                   </Link>
                 ))}
               </div>
